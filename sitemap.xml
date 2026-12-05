@@ -14,6 +14,14 @@
   </url>
   <url>
     <loc>https://hobbymatch.fit/privacy</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>[[PUBLISH_DATE_ISO]]</lastmod>
+  </url>
+  <url>
+    <loc>https://hobbymatch.fit/terms</loc>
+    <lastmod>[[PUBLISH_DATE_ISO]]</lastmod>
+  </url>
+  <url>
+    <loc>https://hobbymatch.fit/community-guidelines</loc>
+    <lastmod>[[PUBLISH_DATE_ISO]]</lastmod>
   </url>
 </urlset>
