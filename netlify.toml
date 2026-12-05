@@ -1,0 +1,12 @@
+# Publication gate. Every Netlify build (production, branch deploys and deploy
+# previews) runs these checks first; if any fails, the build fails and nothing
+# is published. This stops draft legal pages, unresolved [[placeholders]] or
+# copy for switched-off features from going live, including at public
+# deploy-preview URLs.
+#
+# The site is plain static files at the repository root. Owner: confirm the
+# Netlify site's publish directory is the repository root before merging; this
+# file overrides the setting in the Netlify UI.
+[build]
+  publish = "."
+  command = "node check-legal-ready.mjs && node check-launch-scope.mjs && node validate-legal-pages.mjs && node validate-turnstile.mjs"

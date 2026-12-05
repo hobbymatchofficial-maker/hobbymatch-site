@@ -1,0 +1,28 @@
+name: Publication gate
+
+# Same checks as netlify.toml. Make "Publication gate / checks" a required
+# status check on main (Settings → Branches) so nothing that fails it can be
+# merged into the branch that is published.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No DRAFT markers or placeholders
+        run: node check-legal-ready.mjs
+      - name: Copy matches the restricted launch
+        run: node check-launch-scope.mjs
+      - name: Legal page structure
+        run: node validate-legal-pages.mjs
+      - name: Turnstile page
+        run: node validate-turnstile.mjs
