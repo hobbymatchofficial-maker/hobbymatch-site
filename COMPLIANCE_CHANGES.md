@@ -21,6 +21,16 @@ The website work is split into two PRs:
 
 Every legal page starts with the comment `DRAFT — requires solicitor review before publishing`.
 
+## Restricted 18+ launch amendment (6 December 2026)
+
+Following the revised strategy (HM-GC-0009), the app launches with its social
+features switched off. The pages now say so:
+- **Privacy policy §5** states that meet-ups, messages, group sessions and chats, follows, other people's profiles, Tonight, leagues and the community feed are currently off, and that sessions are private. It says how earlier meet-ups and messages are kept (for safety reports and legal requests) and deleted (with the sender's account), and that the policy will be updated before any of these features return. §3 points to §5.
+- **Terms §2** lists what is currently available and what is switched off.
+- **Community guidelines** add a short "Right now…" note.
+
+Not changed, and worth reviewing: the marketing copy on `index.html`, `home.html` and `business.html` (for example the tagline "Find a hobby near you, and people to do it with" and any FAQ answers about meeting people) still describes the social features.
+
 ## Cookies
 
 The site sets no cookies of its own and has no analytics or advertising
@@ -34,13 +44,14 @@ Cookies section saying this.
 
 | Placeholder | Where | What |
 |---|---|---|
-| `[[COMPANY_NUMBER]]` | footers, privacy, terms | Companies House number |
-| `[[REGISTERED_OFFICE]]` | footers, privacy, terms | Registered office address |
+| ~~`[[COMPANY_NUMBER]]`~~ | footers, privacy, terms | **Filled: 17224925** |
+| ~~`[[REGISTERED_OFFICE]]`~~ | footers, privacy, terms | **Filled: 6 Red Lodge, Theobald Street, Borehamwood, WD6 4SJ, UK** |
 | `[[COMPANY_JURISDICTION]]` | footers, privacy, terms | e.g. England and Wales |
 | `[[ICO_REG_NUMBER]]` | privacy | ICO data protection fee registration number |
 | `[[PUBLISH_DATE]]` | privacy, terms, guidelines | Date the reviewed versions go live |
 | `[[PUBLISH_DATE_ISO]]` | sitemap.xml | Same date as YYYY-MM-DD |
-| `[[RAILWAY_REGION]]`, `[[UPSTASH_REGION]]` | privacy | Where the API server and rate-limit store run |
+| ~~`[[RAILWAY_REGION]]`~~ | privacy | **Filled: EU, europe-west4-drams3a (Netherlands)**. Railway is therefore no longer listed as a possible non-UK transfer |
+| `[[UPSTASH_REGION]]` | privacy | Where the rate-limit store runs |
 | `[[TRANSFER_SAFEGUARDS: …]]` | privacy §9 | The legal mechanism for each non-UK provider |
 | `[[MODERATION_RETENTION_PERIOD]]` | privacy §10 | How long reports and moderation records are kept |
 | `[[UNDER_18_RETENTION_PERIOD]]` | privacy §10 | How long a locked under-18 account's data is kept |
