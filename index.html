@@ -2,9 +2,9 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title>HobbyMatch: find hobbies, events and people near you</title>
+  <title>HobbyMatch: find hobbies, venues and events near you</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="HobbyMatch finds hobbies, events and sessions near you from four quick questions. Meet people who share them, start your own league and get cheered on. Free on iPhone and Android.">
+  <meta name="description" content="HobbyMatch finds hobbies, venues, clubs and events near you from four quick questions. Log what you do, set a weekly goal and track your progress. Free on iPhone and Android. For adults 18 and over.">
   <link rel="canonical" href="https://hobbymatch.fit/">
   <meta name="theme-color" content="#131210">
   <meta name="apple-itunes-app" content="app-id=6762534449">
@@ -13,18 +13,18 @@
   <meta property="og:site_name" content="HobbyMatch">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://hobbymatch.fit/">
-  <meta property="og:title" content="HobbyMatch: find a hobby near you, and people to do it with">
-  <meta property="og:description" content="Hobbies, events and sessions near you from four quick questions. Meet people, start a league and get cheered on. Free on iPhone and Android.">
-  <meta property="og:image" content="https://hobbymatch.fit/assets/img/og.jpg">
+  <meta property="og:title" content="HobbyMatch: find a hobby near you, and keep it going">
+  <meta property="og:description" content="Hobbies, venues and events near you from four quick questions. Log what you do and track your progress. Free on iPhone and Android.">
+  <meta property="og:image" content="https://hobbymatch.fit/assets/img/og-2026-12.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The HobbyMatch wordmark beside a woman in boxing gloves, smiling, with the line: find a hobby near you, and people to do it with.">
+  <meta property="og:image:alt" content="A woman in boxing gloves throwing a kick in a gym, smiling.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HobbyMatch: find a hobby near you, and people to do it with">
-  <meta name="twitter:description" content="Hobbies, events and sessions near you from four quick questions. Meet people, start a league and get cheered on.">
-  <meta name="twitter:image" content="https://hobbymatch.fit/assets/img/og.jpg">
-  <meta name="twitter:image:alt" content="The HobbyMatch wordmark beside a woman in boxing gloves, smiling.">
+  <meta name="twitter:title" content="HobbyMatch: find a hobby near you, and keep it going">
+  <meta name="twitter:description" content="Hobbies, venues and events near you from four quick questions. Log what you do and track your progress.">
+  <meta name="twitter:image" content="https://hobbymatch.fit/assets/img/og-2026-12.jpg">
+  <meta name="twitter:image:alt" content="A woman in boxing gloves throwing a kick in a gym, smiling.">
 
   <link rel="preload" href="/assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
@@ -38,10 +38,10 @@
     {"@context":"https://schema.org","@type":"MobileApplication","name":"HobbyMatch","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","url":"https://hobbymatch.fit/","installUrl":["https://apps.apple.com/app/id6762534449","https://play.google.com/store/apps/details?id=com.hobbymatchofficial.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}},
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":"Is HobbyMatch free?","acceptedAnswer":{"@type":"Answer","text":"Yes. HobbyMatch is free to download on the App Store and Google Play."}},
-      {"@type":"Question","name":"How does it find things near me?","acceptedAnswer":{"@type":"Answer","text":"You tell it how far you'll travel. HobbyMatch then shows venues, clubs, classes, events and sessions inside that distance, using your phone's location if you allow it."}},
-      {"@type":"Question","name":"Can other people see where I am?","acceptedAnswer":{"@type":"Answer","text":"Other people see a general area or a distance, not your exact location. You can also make your profile private in Account, then Private profile."}},
-      {"@type":"Question","name":"Do I need someone to go with?","acceptedAnswer":{"@type":"Answer","text":"No. Join a session another hobbyist has posted, follow people near you who do the same thing, or go on your own."}},
-      {"@type":"Question","name":"How do leagues work?","acceptedAnswer":{"@type":"Answer","text":"Start a league for anything you play against someone, then invite people with a link. You log a score, the other side confirms it, and the table updates. Run it as a season or keep a rolling table."}},
+      {"@type":"Question","name":"How does it find things near me?","acceptedAnswer":{"@type":"Answer","text":"You tell it how far you'll travel. HobbyMatch then shows venues, clubs, classes and events inside that distance, using your phone's location if you allow it."}},
+      {"@type":"Question","name":"Can other people see where I am?","acceptedAnswer":{"@type":"Answer","text":"No. Your location is used to find things near you. Right now other people can't view your profile, and the sessions you log are private to you."}},
+      {"@type":"Question","name":"Do I need someone to go with?","acceptedAnswer":{"@type":"Answer","text":"No. HobbyMatch suggests hobbies, clubs, classes and events you can try on your own or with people you already know."}},
+      {"@type":"Question","name":"Can I track my progress?","acceptedAnswer":{"@type":"Answer","text":"Yes. Log sessions in a few taps, set a weekly goal, build a streak and take on weekly challenges. Your progress is shown for each hobby."}},
       {"@type":"Question","name":"Who can use HobbyMatch?","acceptedAnswer":{"@type":"Answer","text":"HobbyMatch is only for adults aged 18 and over."}}
     ]}
   ]
@@ -53,7 +53,7 @@
       <a class="wordmark" href="/" aria-label="HobbyMatch home">hobby<span>match</span></a>
       <ul class="nav-links">
         <li class="hide-sm"><a href="#features">Features</a></li>
-        <li class="hide-sm"><a href="#leagues">Leagues</a></li>
+        <li class="hide-sm"><a href="#how">How it works</a></li>
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
         <li><a class="btn btn-primary btn-small" href="#get">Get the app</a></li>
       </ul>
@@ -66,8 +66,8 @@
         <img src="/assets/img/kickboxing.jpg" srcset="/assets/img/kickboxing-sm.jpg 720w, /assets/img/kickboxing.jpg 1143w" sizes="100vw" width="1143" height="734" fetchpriority="high" alt="A woman in boxing gloves throwing a kick in a gym, smiling.">
       </div>
       <div class="wrap hero-copy">
-        <h1 class="display">Find a hobby near you, and people to do&nbsp;it&nbsp;with.</h1>
-        <p class="hero-sub">Answer four quick questions and HobbyMatch shows you hobbies, events and sessions nearby that fit. Then meet people, start a league and keep going. Free on iPhone and Android.</p>
+        <h1 class="display">Find a hobby near you, and keep&nbsp;it&nbsp;going.</h1>
+        <p class="hero-sub">Answer four quick questions and HobbyMatch shows you hobbies, venues, clubs and events nearby that fit. Then log what you do and build a weekly streak. Free on iPhone and Android.</p>
         <div class="store-row">
           <a class="store-badge" href="https://apps.apple.com/app/id6762534449">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C2.97 18.38 1.93 15.57 1.93 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.38 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.95 4.45Z"/></svg>
@@ -90,7 +90,7 @@
           <p class="lede">Tell HobbyMatch the pace you want, what you'd spend, whether you want company and how far you'll travel. Every match says why it fits and what's within reach.</p>
           <ul class="points">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Real places nearby.</strong> Venues, clubs and classes inside the distance you chose.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><strong>What's on this weekend.</strong> Events and sessions for your hobbies, with the hobby named on each one.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><strong>What's on this weekend.</strong> Events for your hobbies, with the hobby named on each one.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>About 90 seconds.</strong> Four questions, then you're looking at things to do.</span></li>
           </ul>
         </div>
@@ -110,94 +110,30 @@
       </div>
     </section>
 
-    <!-- 2. Meet people who share them -->
+    <!-- 2. Track your progress -->
     <section class="section">
       <div class="wrap split flip">
         <div>
-          <p class="eyebrow">Meet</p>
-          <h2 class="title">Meet people who love it too</h2>
-          <p class="lede">See sessions other hobbyists near you have posted and tap I'm going. Or post your own and see who turns up. No need to find a friend first.</p>
-          <ul class="points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-1a6 6 0 0 1 12 0v1M16 3.1a4 4 0 0 1 0 7.8M21 21v-1a6 6 0 0 0-4-5.6"/></svg><span><strong>Follow people nearby.</strong> Find hobbyists who do the same things and plan a first session together.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><span><strong>Your location stays yours.</strong> Others see a general area or distance, never where you are exactly.</span></li>
-          </ul>
-        </div>
-        <div class="stage" aria-label="Example of a group session in the app">
-          <div class="card session-card">
-            <p class="session-when">Saturday, 10:00 <span>1.4 miles away</span></p>
-            <h3 class="card-title">Beginners' padel doubles</h3>
-            <p class="card-text">Posted by <b>Priya</b>. Rackets to borrow, all levels welcome.</p>
-            <div class="session-foot">
-              <div class="going">
-                <span class="avatars" aria-hidden="true"><i>P</i><i>T</i><i>H</i></span>
-                <span>3 of 4 going</span>
-              </div>
-              <span class="btn btn-primary btn-small" aria-hidden="true">I'm going</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Start your own league -->
-    <section class="section" id="leagues">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">Play</p>
-          <h2 class="title">Start your own league</h2>
-          <p class="lede">Padel, tennis, chess, football or anything you play against someone. One on one or in teams, invite only or open to people near you.</p>
-          <ul class="points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Results both sides agree on.</strong> You log the score, they confirm it, and only then does it count.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span><strong>Invite anyone with a link.</strong> Friends who don't have HobbyMatch yet can join after a quick download.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><strong>Seasons or ongoing.</strong> Run it for eight weeks and crown a winner, or keep a rolling table.</span></li>
-          </ul>
-        </div>
-        <div class="stage" aria-label="Example of a league table in the app">
-          <div class="card table-card">
-            <div class="table-head"><strong>Brighton Tennis</strong><span>Season 2, week 5</span></div>
-            <table class="league">
-              <thead><tr><th scope="col"><span class="visually-hidden">Position</span></th><th scope="col">Player</th><th scope="col">P</th><th scope="col">W</th><th scope="col">L</th><th scope="col">Pts</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Priya</td><td>6</td><td>5</td><td>1</td><td>15</td></tr>
-                <tr class="you"><td>2</td><td>Sam</td><td>5</td><td>3</td><td>2</td><td>9</td></tr>
-                <tr><td>3</td><td>Tom</td><td>6</td><td>2</td><td>4</td><td>6</td></tr>
-                <tr><td>4</td><td>Hannah</td><td>5</td><td>1</td><td>4</td><td>3</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="confirm"><span><b>Tom</b> says you won 6–4, 6–3</span><span class="btn btn-primary btn-small" aria-hidden="true">Confirm</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Share and get cheered on -->
-    <section class="section">
-      <div class="wrap split flip">
-        <div>
-          <p class="eyebrow">Share</p>
-          <h2 class="title">Share what you did and get cheered on</h2>
-          <p class="lede">Log a session in a few taps, add a photo if you like, and the people who follow you can cheer and comment. Hit your weekly goal and your streak grows.</p>
+          <p class="eyebrow">Track</p>
+          <h2 class="title">Log what you do and watch it add up</h2>
+          <p class="lede">Log a session in a few taps and add a photo if you like. Hit your weekly goal and your streak grows.</p>
           <ul class="points">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><span><strong>Progress by hobby.</strong> Hours, sessions and levels for each thing you do.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span><strong>Weekly challenges.</strong> A small goal each week to try something new.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><strong>You choose who sees it.</strong> Keep your profile public or make it private.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><strong>Private to you.</strong> The sessions you log are visible only to you.</span></li>
           </ul>
         </div>
-        <div class="stage" aria-label="Example of a shared session in the app">
+        <div class="stage" aria-label="Example of a logged session in the app">
           <article class="card post-card">
             <div class="post-head">
-              <span class="avatar" aria-hidden="true">H</span>
-              <div><strong>Hannah</strong><span>Indoor plants, 45 min</span></div>
+              <span class="avatar" aria-hidden="true">Y</span>
+              <div><strong>You</strong><span>Indoor plants, 45 min</span></div>
               <span class="streak-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.4 1.5 1.5 2.7 2.5 2.7Z"/></svg>5 weeks</span>
             </div>
             <img src="/assets/img/leaves.jpg" srcset="/assets/img/leaves-sm.jpg 720w, /assets/img/leaves.jpg 1105w" sizes="(min-width: 900px) 520px, 100vw" width="1105" height="516" loading="lazy" decoding="async" alt="Green leaves of a house plant.">
             <div class="body">
               <p class="card-text">Repotted everything on the windowsill. The monstera finally has room.</p>
-              <div class="cheers">
-                <span class="cheer-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21Z"/></svg>Cheer</span>
-                <span><b>Sam</b>, <b>Priya</b> and 6 others cheered</span>
-              </div>
-              <p class="comment"><b>Tom</b> Looks brilliant. Cuttings please!</p>
+<div class="tags"><span class="tag">Only you can see this</span><span class="tag">Weekly goal: 3 of 3</span></div>
             </div>
           </article>
         </div>
@@ -218,11 +154,11 @@
           </li>
           <li>
             <h3>Go along</h3>
-            <p>Join a session another hobbyist has posted, find a club or venue, or start on your own.</p>
+            <p>Find a club, class or venue, go to an event, or start on your own.</p>
           </li>
           <li>
             <h3>Keep it going</h3>
-            <p>Log what you did, build a weekly streak, and play people in a league.</p>
+            <p>Log what you did, build a weekly streak and take on weekly challenges.</p>
           </li>
         </ol>
       </div>
@@ -238,19 +174,19 @@
           </details>
           <details>
             <summary>How does it find things near me?</summary>
-            <p>You tell it how far you'll travel. HobbyMatch then shows venues, clubs, classes, events and sessions inside that distance, using your phone's location if you allow it.</p>
+            <p>You tell it how far you'll travel. HobbyMatch then shows venues, clubs, classes and events inside that distance, using your phone's location if you allow it.</p>
           </details>
           <details>
             <summary>Can other people see where I am?</summary>
-            <p>Other people see a general area or a distance, not your exact location. You can also make your profile private in Account, then Private profile. Our <a href="/privacy">privacy policy</a> has the details.</p>
+            <p>No. Your location is used to find things near you. Right now other people can't view your profile, and the sessions you log are private to you. Our <a href="/privacy">privacy policy</a> has the details.</p>
           </details>
           <details>
             <summary>Do I need someone to go with?</summary>
-            <p>No. Join a session another hobbyist has posted, follow people near you who do the same thing, or go on your own.</p>
+            <p>No. HobbyMatch suggests hobbies, clubs, classes and events you can try on your own or with people you already know.</p>
           </details>
           <details>
-            <summary>How do leagues work?</summary>
-            <p>Start a league for anything you play against someone, then invite people with a link. You log a score, the other side confirms it, and the table updates. Run it as a season or keep a rolling table.</p>
+            <summary>Can I track my progress?</summary>
+            <p>Yes. Log sessions in a few taps, set a weekly goal, build a streak and take on weekly challenges. Your progress is shown for each hobby.</p>
           </details>
           <details>
             <summary>Who can use HobbyMatch?</summary>
@@ -282,7 +218,7 @@
     <div class="wrap">
       <div class="footer-brand">
         <a class="wordmark" href="/">hobby<span>match</span></a>
-        <p>Find a hobby near you, and people to do it with.</p>
+        <p>Find a hobby near you, and keep it going.</p>
       </div>
       <nav aria-label="Footer">
         <div>
