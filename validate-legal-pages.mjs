@@ -24,7 +24,7 @@ const withFooter = pages.filter((f) => read(f).includes('<footer'));
 assert.ok(withFooter.length >= 7, 'expected footers on the public pages');
 for (const f of withFooter) {
   const footer = read(f).split('<footer')[1];
-  for (const needle of ['href="/terms"', 'href="/community-guidelines"', 'href="/privacy"', 'href="/support"', 'mailto:support@hobbymatch.fit', 'HobbyMatch Ltd', 'company number', 'Registered office']) {
+  for (const needle of ['href="/terms"', 'href="/community-guidelines"', 'href="/privacy"', 'href="/support"', 'mailto:support@hobbymatch.fit', 'Hobbymatch Ltd', 'company number', 'Registered office']) {
     assert.ok(footer.includes(needle), `${f} footer is missing ${needle}`);
   }
 }

@@ -28,7 +28,7 @@ For calling a club, studio or venue, or chatting at the front desk. About 30 sec
 Nothing. Claiming your venue and listing your sessions is free.
 
 **"Who are you?"**
-HobbyMatch Ltd, a UK company. The app's on the App Store and Google Play, and the website is hobbymatch.fit.
+Hobbymatch Ltd, a UK company. The app's on the App Store and Google Play, and the website is hobbymatch.fit.
 
 **"We've already got a website / Facebook page."**
 Great, keep it. This is about reaching people who don't know you exist yet and are looking for something like you.
