@@ -29,7 +29,13 @@ features switched off. The pages now say so:
 - **Terms §2** lists what is currently available and what is switched off.
 - **Community guidelines** add a short "Right now…" note.
 
-Not changed, and worth reviewing: the marketing copy on `index.html`, `home.html` and `business.html` (for example the tagline "Find a hobby near you, and people to do it with" and any FAQ answers about meeting people) still describes the social features.
+## General Counsel review of PR #17 (5 December 2026)
+
+- **Marketing and metadata now match the restricted launch.** `index.html`/`home.html`: new title, description, Open Graph and Twitter tags, hero and tagline ("Find a hobby near you, and keep it going"); the "Meet people" and "Start your own league" sections are removed (they are in git history, before commit abefe11, for when those features return); the progress section describes private logging; the FAQ and its structured data no longer mention joining sessions, following or leagues. `business.html` no longer promises "who's going" or followers. `support.html` explains that only events and venues have a Report link while the social features are off. The social card is now `assets/img/og-2026-12.jpg` (the hero photo), because `og.jpg` has the old tagline in the image. `invite.html` (the league invite landing page) is kept but not linked.
+- **Privacy §9 transfers** now says that information sent to providers leaves the UK; that the EEA-hosted services (Supabase and Upstash in Ireland, Railway in the Netherlands, Cloudflare backups in the EU) are covered by the UK's adequacy regulations for the EEA; and that a provider or its subcontractors may access or keep information outside its hosting region. Railway and Upstash stay listed in §8. The safeguards placeholder remains until the supplier assessment (in the private app repo, `docs/legal/`) is done.
+- **Privacy §8** says other users can't see your profile or logged sessions while the social features are off.
+- **Proposed operational values** (GC recommendations) are written *inside* the placeholders, marked "pending founder approval", so the pages still fail the readiness check until they are approved and the matching processes exist. Privacy §10 adds the exceptions for legal claims, active investigations, safeguarding and statutory preservation.
+- **Publication gate**: see below.
 
 ## Cookies
 
@@ -52,15 +58,23 @@ Cookies section saying this.
 | `[[PUBLISH_DATE_ISO]]` | sitemap.xml | Same date as YYYY-MM-DD |
 | ~~`[[RAILWAY_REGION]]`~~ | privacy | **Filled: EU, europe-west4-drams3a (Netherlands)**. Railway is therefore no longer listed as a possible non-UK transfer |
 | ~~`[[UPSTASH_REGION]]`~~ | privacy | **Filled: EU, eu-west-1 (Ireland)**. Upstash is no longer listed as a possible non-UK transfer |
-| `[[TRANSFER_SAFEGUARDS: …]]` | privacy §9 | The legal mechanism for each non-UK provider |
-| `[[MODERATION_RETENTION_PERIOD]]` | privacy §10 | How long reports and moderation records are kept |
-| `[[UNDER_18_RETENTION_PERIOD]]` | privacy §10 | How long a locked under-18 account's data is kept |
-| `[[SUPPORT_EMAIL_RETENTION_PERIOD]]` | privacy §10 | How long support emails are kept |
-| `[[REPORT_REVIEW_TARGET]]` | terms §8, guidelines | e.g. 24 or 48 hours |
-| `[[APPEAL_WINDOW]]` | terms §8, guidelines | e.g. 30 days |
+| `[[TRANSFER_SAFEGUARDS: …]]` | privacy §9 | The legal mechanism for each provider outside the UK/EEA, and onward transfers by EEA-hosted providers. Needs the supplier assessment |
+| `[[MODERATION_RETENTION_PERIOD: …]]` | privacy §10 | Proposed: 12 months after the case is closed. Pending founder approval and a deletion control |
+| `[[UNDER_18_RETENTION_PERIOD: …]]` | privacy §10 | Proposed: deleted after a 30-day correction or appeal period. Pending founder approval and a deletion job (none exists yet) |
+| `[[SUPPORT_EMAIL_RETENTION_PERIOD: …]]` | privacy §10 | Proposed: 12 months after resolution. Pending founder approval and a mailbox deletion process |
+| `[[REPORT_REVIEW_TARGET: …]]` | terms §8, guidelines | Proposed: 48 hours for routine reports; urgent safeguarding on discovery. Pending founder approval and a staffed review process |
+| `[[APPEAL_WINDOW: …]]` | terms §8, guidelines | Proposed: 30 calendar days from notification, with reasonable exceptions. Pending founder approval |
 | `[[SOLICITOR: …]]` | privacy §4, terms §8, §10, §12, §14 | Lawful basis for the age check; complaints procedure (Online Safety Act); paid features; limitation of liability; governing law |
 
 `[[CONTACT_EMAIL]]` isn't used: support@hobbymatch.fit is used everywhere, as agreed.
+
+## Publication gate
+
+- `netlify.toml` makes every Netlify build (production, branch deploys and deploy previews) run `check-legal-ready.mjs`, `check-launch-scope.mjs`, `validate-legal-pages.mjs` and `validate-turnstile.mjs`. If one fails, nothing is published. It sets the publish directory to the repository root: confirm that matches the Netlify site before merging.
+- `check-launch-scope.mjs` (new) fails if the homepage, business or support page mentions a switched-off feature (leagues, meeting people, following, cheers or comments, joining sessions, Tonight, messaging), unless the line says it is switched off. Update its list when a feature returns.
+- `.github/workflows/publication-gate.yml` runs the same checks on every pull request and on pushes to `main` (checkout pinned to a commit SHA).
+- The gate only protects what it is attached to. The owner still needs to: make "Publication gate / checks" a required status check on `main`; check in Netlify which branch is production and whether branch deploys and deploy previews are on (until this file is merged, a preview of PR #17 could be public); and decide about GitHub Pages, which also publishes `main` and ignores `netlify.toml` (turn it off if Netlify is the real host).
+- This branch fails the gate on purpose (22 items) until a solicitor has reviewed it and the placeholders are filled.
 
 ## Owner checklist
 
