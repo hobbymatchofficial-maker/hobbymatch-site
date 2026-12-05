@@ -51,7 +51,7 @@ Cookies section saying this.
 | `[[PUBLISH_DATE]]` | privacy, terms, guidelines | Date the reviewed versions go live |
 | `[[PUBLISH_DATE_ISO]]` | sitemap.xml | Same date as YYYY-MM-DD |
 | ~~`[[RAILWAY_REGION]]`~~ | privacy | **Filled: EU, europe-west4-drams3a (Netherlands)**. Railway is therefore no longer listed as a possible non-UK transfer |
-| `[[UPSTASH_REGION]]` | privacy | Where the rate-limit store runs |
+| ~~`[[UPSTASH_REGION]]`~~ | privacy | **Filled: EU, eu-west-1 (Ireland)**. Upstash is no longer listed as a possible non-UK transfer |
 | `[[TRANSFER_SAFEGUARDS: …]]` | privacy §9 | The legal mechanism for each non-UK provider |
 | `[[MODERATION_RETENTION_PERIOD]]` | privacy §10 | How long reports and moderation records are kept |
 | `[[UNDER_18_RETENTION_PERIOD]]` | privacy §10 | How long a locked under-18 account's data is kept |
