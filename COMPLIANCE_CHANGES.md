@@ -46,8 +46,8 @@ Cookies section saying this.
 |---|---|---|
 | ~~`[[COMPANY_NUMBER]]`~~ | footers, privacy, terms | **Filled: 17224925** |
 | ~~`[[REGISTERED_OFFICE]]`~~ | footers, privacy, terms | **Filled: 6 Red Lodge, Theobald Street, Borehamwood, WD6 4SJ, UK** |
-| `[[COMPANY_JURISDICTION]]` | footers, privacy, terms | e.g. England and Wales |
-| `[[ICO_REG_NUMBER]]` | privacy | ICO data protection fee registration number |
+| ~~`[[COMPANY_JURISDICTION]]`~~ | footers, privacy, terms | **Filled: the United Kingdom.** The website rules (Company, LLP and Business Names Regulations 2015) ask for the *part* of the UK, so change to "England and Wales" (or Scotland / Northern Ireland) once confirmed on Companies House |
+| ~~`[[ICO_REG_NUMBER]]`~~ | privacy | **Filled: ZC233076** |
 | `[[PUBLISH_DATE]]` | privacy, terms, guidelines | Date the reviewed versions go live |
 | `[[PUBLISH_DATE_ISO]]` | sitemap.xml | Same date as YYYY-MM-DD |
 | ~~`[[RAILWAY_REGION]]`~~ | privacy | **Filled: EU, europe-west4-drams3a (Netherlands)**. Railway is therefore no longer listed as a possible non-UK transfer |
