@@ -8,9 +8,7 @@
           "/reset-password",
           "/reset-password/*",
           "/l/*",
-          "/s/*",
-          "/e/*",
-          "/v/*"
+          "/s/*"
         ]
       }
     ]
