@@ -4,6 +4,7 @@ name: Publication gate
 # status check on main (Settings → Branches) so nothing that fails it can be
 # merged into the branch that is published.
 on:
+  workflow_dispatch:   # lets a feature branch be validated before a PR exists
   pull_request:
   push:
     branches: [main]
@@ -21,8 +22,11 @@ jobs:
       - name: No DRAFT markers or placeholders
         run: node check-legal-ready.mjs
       - name: Copy matches the restricted launch
+        if: always()   # report every gate in one run; the job still fails if any step fails
         run: node check-launch-scope.mjs
       - name: Legal page structure
+        if: always()   # report every gate in one run; the job still fails if any step fails
         run: node validate-legal-pages.mjs
       - name: Turnstile page
+        if: always()   # report every gate in one run; the job still fails if any step fails
         run: node validate-turnstile.mjs
