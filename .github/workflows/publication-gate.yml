@@ -33,3 +33,9 @@ jobs:
       - name: iOS app links match the app
         if: always()   # report every gate in one run; the job still fails if any step fails
         run: node validate-app-links.mjs
+      - name: Actions are pinned to SHAs
+        if: always()   # report every gate in one run; the job still fails if any step fails
+        run: node check-actions-pinned.mjs
+      - name: Live-route checker works
+        if: always()   # report every gate in one run; the job still fails if any step fails
+        run: node check-live-routes.mjs --self-test

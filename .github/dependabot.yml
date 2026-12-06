@@ -1,0 +1,11 @@
+# Automatic dependency updates.
+# This site has no npm packages. GitHub Actions are pinned to commit SHAs and kept
+# up to date, but only with releases at least 7 days old (same policy as the app and API).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
