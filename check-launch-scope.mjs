@@ -32,16 +32,29 @@ for (const f of pages) {
     }
   });
 }
-// FD-03: the founder-approved onboarding sentence, exactly, on the two consumer pages; and the
-// superseded "four quick questions" / "90 seconds" claims gone from every page.
+// FD-03: the founder-approved onboarding sentence, EXACTLY, and nothing paraphrased.
+//  - on the two consumer pages it must appear in the meta description, og:description,
+//    twitter:description and the hero text (all four, so none drifts);
+//  - on EVERY html page, the superseded "four questions" / "90 seconds" claims and the withdrawn
+//    "A quick start." wording must be gone, and any line that talks about telling us about your
+//    interests must carry the approved sentence verbatim (no self-authored variants).
+// New wording belongs with the founder (FOUNDER_DECISION_REQUIRED), not in this check.
+import { readdirSync } from 'node:fs';
 const FD03 = "Tell us a little about your interests and discover hobbies you'll love.";
-const STALE = /four (quick )?questions|4 quick questions|about 90 seconds/i;
+const STALE = /four (quick )?questions|4 quick questions|about 90 seconds|a quick start\./i;
+const VARIANT = /tell us (a little )?about your interests/i;
+const html = readdirSync(root).filter(f => f.endsWith('.html')).sort();
 for (const f of ['index.html', 'home.html']) {
-  if (!readFileSync(new URL(f, root), 'utf8').includes(FD03)) { problems++; console.log(`${f}  FD-03 sentence missing (exact text required)`); }
+  const lines = readFileSync(new URL(f, root), 'utf8').split('\n');
+  for (const [label, re] of [['meta description', /name="description"/], ['og:description', /property="og:description"/], ['twitter:description', /name="twitter:description"/], ['hero text', /class="hero-sub"/]]) {
+    const line = lines.find(l => re.test(l));
+    if (!line || !line.includes(FD03)) { problems++; console.log(`${f}  FD-03 sentence missing from ${label} (exact text required)`); }
+  }
 }
-for (const f of pages) {
+for (const f of html) {
   readFileSync(new URL(f, root), 'utf8').split('\n').forEach((line, i) => {
-    if (STALE.test(line)) { problems++; console.log(`${f}:${i + 1}  superseded onboarding claim: ${line.trim().slice(0, 120)}`); }
+    if (STALE.test(line)) { problems++; console.log(`${f}:${i + 1}  superseded or unapproved onboarding claim: ${line.trim().slice(0, 120)}`); }
+    if (VARIANT.test(line) && !line.includes(FD03)) { problems++; console.log(`${f}:${i + 1}  onboarding sentence is not the approved FD-03 text: ${line.trim().slice(0, 120)}`); }
   });
 }
 if (problems) {
