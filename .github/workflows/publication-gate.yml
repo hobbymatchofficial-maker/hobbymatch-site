@@ -30,3 +30,6 @@ jobs:
       - name: Turnstile page
         if: always()   # report every gate in one run; the job still fails if any step fails
         run: node validate-turnstile.mjs
+      - name: iOS app links match the app
+        if: always()   # report every gate in one run; the job still fails if any step fails
+        run: node validate-app-links.mjs

@@ -144,14 +144,16 @@ for (const prefix of ['e', 'v', 's']) {
     [{ source: `/${prefix}/*`, target: `${API}/${prefix}/:splat`, status: '200' }], `/${prefix}/* must pass through to the API with status 200`);
   assert.deepEqual(headerValuesForRoute(headerRules, `/${prefix}/x`, 'Content-Security-Policy'), [], `/${prefix}/* gets its CSP from the API`);
 }
-// /e/* and /v/* join apple-app-site-association only once an app release
-// handles them; until then an iPhone would open the app and drop the link.
-// /s/* (session invites) is handled by the app from the Nov 2026 update.
+// /e/* and /v/* are in apple-app-site-association because the app code on the
+// M3 integration branch (app #58, lib/deepLink.js APP_LINK_PATHS) handles them.
+// ORDER MATTERS: publish this file only after an app build that handles /e/ and
+// /v/ is in users' hands, or an iPhone opens the old app and drops the link.
+// validate-app-links.mjs checks the same list against the app's paths.
 const aasa = JSON.parse(read('.well-known/apple-app-site-association'));
 assert.deepEqual(aasa.applinks.details, [{
   appID: '53R6FVQU36.com.hobbymatchofficial.app',
-  paths: ['/reset-password', '/reset-password/*', '/l/*', '/s/*'],
-}], 'AASA must name the app and list only the routes the shipped app handles (no /e/* or /v/* yet)');
+  paths: ['/reset-password', '/reset-password/*', '/l/*', '/s/*', '/e/*', '/v/*'],
+}], 'AASA must name the app and list exactly the routes the app handles');
 const assetlinks = JSON.parse(read('.well-known/assetlinks.json'));
 assert.equal(assetlinks.length, 1);
 assert.equal(assetlinks[0].target.package_name, 'com.hobbymatchofficial.app');
