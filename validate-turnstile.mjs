@@ -147,6 +147,17 @@ for (const prefix of ['e', 'v', 's']) {
 // /e/* and /v/* join apple-app-site-association only once an app release
 // handles them; until then an iPhone would open the app and drop the link.
 // /s/* (session invites) is handled by the app from the Nov 2026 update.
+const aasa = JSON.parse(read('.well-known/apple-app-site-association'));
+assert.deepEqual(aasa.applinks.details, [{
+  appID: '53R6FVQU36.com.hobbymatchofficial.app',
+  paths: ['/reset-password', '/reset-password/*', '/l/*', '/s/*'],
+}], 'AASA must name the app and list only the routes the shipped app handles (no /e/* or /v/* yet)');
+const assetlinks = JSON.parse(read('.well-known/assetlinks.json'));
+assert.equal(assetlinks.length, 1);
+assert.equal(assetlinks[0].target.package_name, 'com.hobbymatchofficial.app');
+assert.ok(assetlinks[0].target.sha256_cert_fingerprints.length >= 1);
+assert.deepEqual(headerValuesForRoute(headerRules, '/.well-known/apple-app-site-association', 'Content-Type'), ['application/json']);
+assert.deepEqual(headerValuesForRoute(headerRules, '/.well-known/assetlinks.json', 'Content-Type'), ['application/json']);
 
 for (const route of turnstileRoutes) {
   assert.deepEqual(
@@ -202,6 +213,7 @@ assert.equal(
   'the public Site key variable must only be declared and passed to Turnstile'
 );
 
+console.log('PASS AASA and assetlinks name the app, approved routes only, served as application/json');
 console.log('PASS /turnstile rewrites to /turnstile.html with status 200');
 console.log('PASS every normal HTML document and public route receives exactly one baseline CSP');
 console.log('PASS /e/* and /v/* pass through to the API');
