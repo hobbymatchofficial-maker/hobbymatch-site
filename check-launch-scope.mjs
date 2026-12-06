@@ -32,6 +32,18 @@ for (const f of pages) {
     }
   });
 }
+// FD-03: the founder-approved onboarding sentence, exactly, on the two consumer pages; and the
+// superseded "four quick questions" / "90 seconds" claims gone from every page.
+const FD03 = "Tell us a little about your interests and discover hobbies you'll love.";
+const STALE = /four (quick )?questions|4 quick questions|about 90 seconds/i;
+for (const f of ['index.html', 'home.html']) {
+  if (!readFileSync(new URL(f, root), 'utf8').includes(FD03)) { problems++; console.log(`${f}  FD-03 sentence missing (exact text required)`); }
+}
+for (const f of pages) {
+  readFileSync(new URL(f, root), 'utf8').split('\n').forEach((line, i) => {
+    if (STALE.test(line)) { problems++; console.log(`${f}:${i + 1}  superseded onboarding claim: ${line.trim().slice(0, 120)}`); }
+  });
+}
 if (problems) {
   console.log(`\nOUT OF SCOPE: ${problems} line(s) describe features that are off in the restricted launch.`);
   process.exit(1);
