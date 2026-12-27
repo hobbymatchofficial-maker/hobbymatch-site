@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const EXPECTED_AASA_PATHS = ['/l/*', '/s/*', '/reset-password', '/reset-password/*']; // FD-01: no /e/* or /v/*
+const EXPECTED_AASA_PATHS = ['/reset-password', '/reset-password/*']; // FD-01, FD-02: no /e/*, /v/*, /s/* or /l/*
 const APP_ID_RE = /^[A-Z0-9]{10}\.[A-Za-z0-9.-]+$/;
 
 export async function checkLive(base, fetchImpl = fetch) {
@@ -46,8 +46,8 @@ export async function checkLive(base, fetchImpl = fetch) {
     const x = await get(p);
     rec(`route-${p === '/' ? 'home' : p.slice(1)}`, x.r.status === 200 || (x.r.status >= 300 && x.r.status < 400), `status ${x.r.status}`);
   }
-  // FD-01: event and venue share pages are disabled; they must be a plain 404, not a page or a redirect.
-  for (const p of ['/e/0f8fad5b-d9cb-469f-a165-70867728950e', '/v/0f8fad5b-d9cb-469f-a165-70867728950e']) {
+  // FD-01, FD-02: event, venue, session and league invite pages are disabled; they must be a plain 404, not a page or a redirect.
+  for (const p of ['/e/0f8fad5b-d9cb-469f-a165-70867728950e', '/v/0f8fad5b-d9cb-469f-a165-70867728950e', '/s/0f8fad5b-d9cb-469f-a165-70867728950e', '/l/AB2CD3EF']) {
     const x = await get(p);
     rec(`disabled-${p.slice(1, 2)}`, x.r.status === 404, `status ${x.r.status} (want 404)`);
   }
@@ -65,7 +65,7 @@ async function selfTest() {
     if (req.url === '/turnstile') Object.assign(h, good ? { 'content-security-policy': "default-src 'self'; script-src https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com", 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } : {});
     if (req.url.startsWith('/.well-known/apple')) { res.writeHead(200, { 'content-type': good ? 'application/json' : 'text/plain' }); return res.end(good ? aasa : '{"applinks":{"details":[{"appIDs":["BAD"],"paths":["/x"]}]}}'); }
     if (req.url === '/.well-known/assetlinks.json') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(assetlinks); }
-    if (/^\/[ev]\//.test(req.url)) { res.writeHead(good ? 404 : 200, h); return res.end('x'); }
+    if (/^\/[evsl]\//.test(req.url)) { res.writeHead(good ? 404 : 200, h); return res.end('x'); }
     res.writeHead(req.url === '/terms' && !good ? 404 : 200, h); res.end(req.url === '/turnstile' ? turnstile : req.url === '/privacy' && !good ? '<p>[[PUBLISH_DATE]]</p>' : '<p>ok</p>');
   });
   const run = async (good) => { const s = make(good); await new Promise(r => s.listen(0, '127.0.0.1', r)); const out = await checkLive(`http://127.0.0.1:${s.address().port}`); s.close(); return out; };
@@ -73,7 +73,7 @@ async function selfTest() {
   const failedGood = good.filter(r => !r.ok).map(r => r.id);
   assert.deepEqual(failedGood.filter(id => id !== 'privacy-no-placeholders' && id !== 'aasa-app-id-shape'), [], `good server should pass: ${failedGood}`);
   const failedBad = new Set(bad.filter(r => !r.ok).map(r => r.id));
-  for (const id of ['turnstile-csp-present', 'turnstile-no-store', 'aasa-json-type', 'aasa-paths-exact', 'aasa-app-id-shape', 'route-terms', 'privacy-no-placeholders', 'disabled-e', 'disabled-v']) assert.ok(failedBad.has(id), `bad server must fail ${id}`);
+  for (const id of ['turnstile-csp-present', 'turnstile-no-store', 'aasa-json-type', 'aasa-paths-exact', 'aasa-app-id-shape', 'route-terms', 'privacy-no-placeholders', 'disabled-e', 'disabled-v', 'disabled-s', 'disabled-l']) assert.ok(failedBad.has(id), `bad server must fail ${id}`);
   console.log(`live-route checker self-test: ${good.length} checks run against a good and a bad local server; the bad one failed ${failedBad.size}`);
 }
 

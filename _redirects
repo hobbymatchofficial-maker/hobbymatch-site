@@ -6,10 +6,12 @@
 /business        /business.html   200
 /reset-password  /reset.html      200
 /turnstile       /turnstile.html  200
-/l/*            /invite.html     200
-# FD-01: event and venue share pages are DISABLED for the restricted launch. These
-# forced 404s keep /e/* and /v/* from reaching the API (or any later catch-all).
-# /s/* below is awaiting the FD-02 decision (docs/operations/route-posture-fd01-fd02.md in the app repo).
+# FD-01, FD-02: event, venue, session and league invite pages are DISABLED for the restricted
+# launch. These forced 404s keep them from reaching the API (or any later catch-all).
+# See docs/operations/route-posture-fd01-fd02.md in the app repo.
 /e/*            /index.html  404!
 /v/*            /index.html  404!
-/s/*            https://hobbymatch-api-production.up.railway.app/s/:splat  200
+/s/*            /index.html  404!
+/l/*            /index.html  404!
+/invite         /index.html  404!
+/invite.html    /index.html  404!

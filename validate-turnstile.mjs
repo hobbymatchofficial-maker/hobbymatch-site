@@ -129,34 +129,24 @@ for (const route of normalRoutes) {
   assert.equal(values[0].includes('https://challenges.cloudflare.com'), false, `${route} must not receive Turnstile allowances`);
 }
 
-const inviteRewrite = redirectRules.filter((rule) => rule.source === '/l/*');
-assert.deepEqual(inviteRewrite, [{ source: '/l/*', target: '/invite.html', status: '200' }], '/l/* must rewrite to /invite.html with status 200');
+// The invite page is switched off (below) but keeps its headers, ready for when leagues return.
 for (const route of ['/l/*', '/l/AB2CD3EF', '/invite', '/invite.html']) {
   assert.deepEqual(headerValuesForRoute(headerRules, route, 'Content-Security-Policy'), [inviteCsp], `${route} must receive exactly one invite CSP`);
 }
 assert.equal(inviteCsp.includes('https://challenges.cloudflare.com'), false, 'the invite page must not get Turnstile allowances');
 
-// Shared event and venue pages (/e/<id>, /v/<id>) are rendered by the API,
-// with each event's own link-preview tags, and Netlify passes them through.
-// The API sends their (script-free) CSP, so _headers has no rule for them.
-const API = 'https://hobbymatch-api-production.up.railway.app';
-// FD-01: /e/* and /v/* are DISABLED (forced 404, never proxied). /s/* still passes through
-// until the FD-02 decision.
-for (const prefix of ['e', 'v']) {
-  assert.deepEqual(redirectRules.filter((rule) => rule.source === `/${prefix}/*`),
-    [{ source: `/${prefix}/*`, target: '/index.html', status: '404!' }], `/${prefix}/* must be a forced 404`);
+// FD-01, FD-02: share and invite pages are DISABLED (forced 404, never proxied).
+for (const source of ['/e/*', '/v/*', '/s/*', '/l/*', '/invite', '/invite.html']) {
+  assert.deepEqual(redirectRules.filter((rule) => rule.source === source),
+    [{ source, target: '/index.html', status: '404!' }], `${source} must be a forced 404`);
 }
-for (const prefix of ['s']) {
-  assert.deepEqual(redirectRules.filter((rule) => rule.source === `/${prefix}/*`),
-    [{ source: `/${prefix}/*`, target: `${API}/${prefix}/:splat`, status: '200' }], `/${prefix}/* must pass through to the API with status 200`);
-  assert.deepEqual(headerValuesForRoute(headerRules, `/${prefix}/x`, 'Content-Security-Policy'), [], `/${prefix}/* gets its CSP from the API`);
-}
-// /e/* and /v/* are NOT in apple-app-site-association (FD-01: disabled).
+assert.ok(!redirectRules.some((rule) => /^https?:/.test(rule.target)), 'nothing on the site is passed through to the API');
+// /e/*, /v/*, /s/* and /l/* are NOT in apple-app-site-association (disabled).
 // validate-app-links.mjs checks the same list against the app's paths.
 const aasa = JSON.parse(read('.well-known/apple-app-site-association'));
 assert.deepEqual(aasa.applinks.details, [{
   appID: '53R6FVQU36.com.hobbymatchofficial.app',
-  paths: ['/reset-password', '/reset-password/*', '/l/*', '/s/*'],
+  paths: ['/reset-password', '/reset-password/*'],
 }], 'AASA must name the app and list exactly the routes the app handles');
 const assetlinks = JSON.parse(read('.well-known/assetlinks.json'));
 assert.equal(assetlinks.length, 1);
@@ -222,7 +212,7 @@ assert.equal(
 console.log('PASS AASA and assetlinks name the app, approved routes only, served as application/json');
 console.log('PASS /turnstile rewrites to /turnstile.html with status 200');
 console.log('PASS every normal HTML document and public route receives exactly one baseline CSP');
-console.log('PASS /e/* and /v/* are forced 404s (disabled, FD-01); /s/* passes through to the API');
+console.log('PASS /e/*, /v/*, /s/* and /l/* are forced 404s (disabled)');
 console.log('PASS /turnstile and /turnstile.html receive exactly one CSP with the three required Cloudflare allowances');
 console.log('PASS Netlify CSP rules are exact and non-overlapping, with no Cloudflare Pages detachment syntax');
 console.log('PASS global security headers are preserved and no Turnstile secret or Siteverify implementation exists');

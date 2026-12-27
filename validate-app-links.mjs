@@ -10,23 +10,23 @@ import path from 'node:path';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
 
-// FD-01: /e/* and /v/* are deliberately absent (disabled for the restricted launch).
-const expected = ['/l/*', '/s/*', '/reset-password', '/reset-password/*'];
+// FD-01, FD-02: /e/*, /v/*, /s/* and /l/* are deliberately absent (disabled for the restricted launch).
+const expected = ['/reset-password', '/reset-password/*'];
 const aasa = JSON.parse(read('.well-known/apple-app-site-association'));
 const paths = aasa.applinks.details.flatMap((d) => d.paths);
 assert.deepEqual([...paths].sort(), [...expected].sort(), 'apple-app-site-association paths match the app');
 
 const redirects = read('_redirects');
 const rules = redirects.split(/\r?\n/).filter((l) => l.trim() && !l.trim().startsWith('#')).map((l) => l.trim().split(/\s+/));
-for (const route of ['/l/*', '/s/*', '/reset-password']) {
+for (const route of ['/reset-password']) {
   assert.ok(rules.some((r) => r[0] === route), `${route} is served`);
 }
-// FD-01: the two disabled routes answer with a forced 404 and never reach the API.
-for (const route of ['/e/*', '/v/*']) {
+// The disabled routes answer with a forced 404 and never reach the API.
+for (const route of ['/e/*', '/v/*', '/s/*', '/l/*', '/invite', '/invite.html']) {
   const hits = rules.filter((r) => r[0] === route);
   assert.equal(hits.length, 1, `${route} has exactly one rule`);
-  assert.equal(hits[0][2], '404!', `${route} is a forced 404 (FD-01)`);
-  assert.ok(!/^https?:/.test(hits[0][1]), `${route} does not proxy to the API (FD-01)`);
+  assert.equal(hits[0][2], '404!', `${route} is a forced 404`);
+  assert.ok(!/^https?:/.test(hits[0][1]), `${route} does not proxy to the API`);
 }
-assert.ok(!/androidAppLinks|\/e\/\*|\/v\/\*/.test(JSON.stringify(aasa)), 'AASA claims neither /e/* nor /v/* (FD-01)');
+assert.ok(!/androidAppLinks|\/[evsl]\/\*/.test(JSON.stringify(aasa)), 'AASA claims none of /e/*, /v/*, /s/*, /l/*');
 console.log('app links: ok');
